@@ -1,0 +1,15 @@
+services:
+  settlement-api:
+    build: .
+    image: etf-cash-substitution:1.0.0
+    container_name: etf-cash-substitution
+    ports:
+      - "8000:8000"
+    environment:
+      ETF_DB_PATH: /data/settlement.db
+    volumes:
+      - settlement-data:/data
+    restart: unless-stopped
+
+volumes:
+  settlement-data:
